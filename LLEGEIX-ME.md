@@ -30,7 +30,7 @@ La carpeta [`sample/`](sample/) té tot el necessari per fer proves. Tots els no
 |---|---|
 | `1-contract-to-anonymize.pdf` + `2-words-to-remove.csv` | Un contracte de compravenda força complet (en castellà) i la seva llista de paraules |
 | `3-risky-contract-to-anonymize.pdf` + `4-risky-words-to-remove.csv` | Un contracte amb problemes plantats (embargament, llogater, pagament en efectiu, sense certificat energètic…) i la seva llista de paraules |
-| `5-checklist-to-assess.csv` + `.pdf` | Una llista de control de 22 elements per a una compravenda, en taula i en document |
+| `5-checklist-to-assess.csv` + `.pdf` | Una llista de control de 22 elements per a una compravenda. **És la mateixa llista en dos formats: pots carregar qualsevol dels dos.** El CSV es carrega directament; el PDF mostra com dRisk llegeix un document de llista de control amb Claude |
 
 Descarrega’ls i, a dRisk:
 

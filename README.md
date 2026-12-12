@@ -30,7 +30,7 @@ The [`sample/`](sample/) folder has everything to test with. Every name, ID and 
 |---|---|
 | `1-contract-to-anonymize.pdf` + `2-words-to-remove.csv` | A fairly complete house sale contract (in Spanish) and its word list |
 | `3-risky-contract-to-anonymize.pdf` + `4-risky-words-to-remove.csv` | A contract with planted problems (tax lien, tenant, cash payment, no energy certificate…) and its word list |
-| `5-checklist-to-assess.csv` + `.pdf` | A 22-item checklist for a Spanish house sale, as a table and as a document |
+| `5-checklist-to-assess.csv` + `.pdf` | A 22-item checklist for a Spanish house sale. **The same checklist in two formats: load either one.** The CSV loads directly; the PDF shows how dRisk reads a checklist document with Claude |
 
 Download them, then in dRisk:
 
