@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { parseChecklist } from "../src/checklist.js";
 import { decodeCsv } from "../src/csv.js";
 
-const SAMPLE_CHECKLIST = new URL("../sample/tst_checklist-compraventa.csv", import.meta.url);
+const SAMPLE_CHECKLIST = new URL("../sample/5-checklist-to-assess.csv", import.meta.url);
 
 function between(text, tag) {
   const m = text.match(new RegExp(`<${tag}>\\n([\\s\\S]*)\\n</${tag}>`));

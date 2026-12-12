@@ -1,9 +1,9 @@
 {
-  "_about": "Answer sheet for sample/tst_checklist-compraventa.csv on the two fictional contracts. Each item lists the acceptable traffic lights (first = expected). Used to evaluate real Claude runs; the simulated tests don't call Claude.",
-  "checklist": "sample/tst_checklist-compraventa.csv",
+  "_about": "Answer sheet for sample/5-checklist-to-assess.csv on the two fictional contracts. Each item lists the acceptable traffic lights (first = expected). Used to evaluate real Claude runs; the simulated tests don't call Claude.",
+  "checklist": "sample/5-checklist-to-assess.csv",
   "contracts": {
-    "sample/tst_contract-to-anonimizate.pdf": {
-      "terms": "sample/tst_words-to-anonimizate.csv",
+    "sample/1-contract-to-anonymize.pdf": {
+      "terms": "sample/2-words-to-remove.csv",
       "overall": ["yellow"],
       "items": {
         "P01": ["green"], "P02": ["green"], "P03": ["green"],
@@ -17,8 +17,8 @@
         "L01": ["green"]
       }
     },
-    "sample/tst_contract-risky.pdf": {
-      "terms": "sample/tst_words-risky.csv",
+    "sample/3-risky-contract-to-anonymize.pdf": {
+      "terms": "sample/4-risky-words-to-remove.csv",
       "overall": ["red"],
       "items": {
         "P01": ["green"], "P02": ["green", "yellow"], "P03": ["yellow", "red"],

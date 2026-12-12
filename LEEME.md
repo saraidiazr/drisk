@@ -28,16 +28,17 @@ La carpeta [`sample/`](sample/) tiene todo lo necesario para hacer pruebas. Todo
 
 | Archivo | Qué es |
 |---|---|
-| `tst_contract-to-anonimizate.pdf` + `tst_words-to-anonimizate.csv` | Un contrato de compraventa bastante completo y su lista de palabras |
-| `tst_contract-risky.pdf` + `tst_words-risky.csv` | Un contrato con problemas plantados (embargo, inquilino, pago en efectivo, sin certificado energético…) y su lista de palabras |
-| `tst_checklist-compraventa.csv` · `.pdf` | Una lista de control de 22 elementos para una compraventa, en tabla y en documento |
+| `1-contract-to-anonymize.pdf` + `2-words-to-remove.csv` | Un contrato de compraventa bastante completo y su lista de palabras |
+| `3-risky-contract-to-anonymize.pdf` + `4-risky-words-to-remove.csv` | Un contrato con problemas plantados (embargo, inquilino, pago en efectivo, sin certificado energético…) y su lista de palabras |
+| `5-checklist-to-assess.csv` + `.pdf` | Una lista de control de 22 elementos para una compraventa, en tabla y en documento |
 
 Descárgalos y, en dRisk:
 
-1. **Anonimizar:** abre un contrato, carga su lista de palabras, elige **[MARCADOR]**, pulsa **Buscar
-   coincidencias**, después **Aplicar y verificar** y **Añadir al espacio de trabajo**. Repite con el otro contrato.
-2. **Comprobar:** escribe el código de acceso, marca la casilla de consentimiento, carga la lista de control y pulsa
-   **Comprobar**.
+1. **Anonimizar:** abre `1-contract-to-anonymize.pdf`, carga `2-words-to-remove.csv`, elige **[MARCADOR]**, pulsa
+   **Buscar coincidencias**, después **Aplicar y verificar** y **Añadir al espacio de trabajo**. Repite con los
+   archivos 3 y 4.
+2. **Comprobar:** escribe el código de acceso, marca la casilla de consentimiento, carga `5-checklist-to-assess.csv`
+   (o el `.pdf`) y pulsa **Comprobar**.
 3. **Valorar:** compara los dos contratos y pulsa cualquier 🔴 o 🟡 para ver la cita que lo justifica.
 
 También puedes soltar PDF o listas `.csv` en cualquier parte de la página.

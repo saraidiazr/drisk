@@ -8,7 +8,7 @@ import { handle as checkHandler, FINDING_SCHEMA } from "../api/check.js";
 import { handle as extractHandler } from "../api/extract-checklist.js";
 
 const root = new URL("../", import.meta.url);
-const CHECKLIST = parseChecklist(decodeCsv(fs.readFileSync(new URL("sample/tst_checklist-compraventa.csv", root))));
+const CHECKLIST = parseChecklist(decodeCsv(fs.readFileSync(new URL("sample/5-checklist-to-assess.csv", root))));
 const ENV = { ANTHROPIC_API_KEY: "test-key-not-real", DRISK_ACCESS_CODE: "pilot-code" };
 const PAGES = [
   { page: 1, text: "De una parte, DOÑA [SELLER_1], mayor de edad,\ncon DNI n.º [DNI_1], vende la finca." },

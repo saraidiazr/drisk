@@ -28,15 +28,16 @@ The [`sample/`](sample/) folder has everything to test with. Every name, ID and 
 
 | File | What it is |
 |---|---|
-| `tst_contract-to-anonimizate.pdf` + `tst_words-to-anonimizate.csv` | A fairly complete house sale contract (in Spanish) and its word list |
-| `tst_contract-risky.pdf` + `tst_words-risky.csv` | A contract with planted problems (tax lien, tenant, cash payment, no energy certificate…) and its word list |
-| `tst_checklist-compraventa.csv` · `.pdf` | A 22-item checklist for a Spanish house sale, as a table and as a document |
+| `1-contract-to-anonymize.pdf` + `2-words-to-remove.csv` | A fairly complete house sale contract (in Spanish) and its word list |
+| `3-risky-contract-to-anonymize.pdf` + `4-risky-words-to-remove.csv` | A contract with planted problems (tax lien, tenant, cash payment, no energy certificate…) and its word list |
+| `5-checklist-to-assess.csv` + `.pdf` | A 22-item checklist for a Spanish house sale, as a table and as a document |
 
 Download them, then in dRisk:
 
-1. **Anonymize:** open a contract, load its word list, choose **[PLACEHOLDER]**, click **Find matches**, then
-   **Apply and verify**, then **Add to workspace**. Repeat with the other contract.
-2. **Check:** enter the access code, tick the consent box, load the checklist and click **Run check**.
+1. **Anonymize:** open `1-contract-to-anonymize.pdf`, load `2-words-to-remove.csv`, choose **[PLACEHOLDER]**,
+   click **Find matches**, then **Apply and verify**, then **Add to workspace**. Repeat with files 3 and 4.
+2. **Check:** enter the access code, tick the consent box, load `5-checklist-to-assess.csv` (or the `.pdf`) and
+   click **Run check**.
 3. **Assess:** compare both contracts, and click any 🔴 or 🟡 to see the quote behind it.
 
 You can also drop PDFs or `.csv` lists anywhere on the page.

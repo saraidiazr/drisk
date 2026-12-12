@@ -8,8 +8,8 @@ import * as E from "../src/engine.js";
 import { decodeCsv, parseTermsCsv } from "../src/csv.js";
 
 const root = new URL("../", import.meta.url);
-const SAMPLE = fs.readFileSync(new URL("sample/tst_contract-to-anonimizate.pdf", root));
-const CSV = parseTermsCsv(decodeCsv(fs.readFileSync(new URL("sample/tst_words-to-anonimizate.csv", root))));
+const SAMPLE = fs.readFileSync(new URL("sample/1-contract-to-anonymize.pdf", root));
+const CSV = parseTermsCsv(decodeCsv(fs.readFileSync(new URL("sample/2-words-to-remove.csv", root))));
 // Produced by Anonimizator's redactor.py on the same sample + CSV + all presets.
 const REF = JSON.parse(fs.readFileSync(new URL("tests/fixtures/python-reference.json", root)));
 

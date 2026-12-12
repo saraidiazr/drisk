@@ -28,17 +28,17 @@ La carpeta [`sample/`](sample/) té tot el necessari per fer proves. Tots els no
 
 | Fitxer | Què és |
 |---|---|
-| `tst_contract-to-anonimizate.pdf` + `tst_words-to-anonimizate.csv` | Un contracte de compravenda força complet (en castellà) i la seva llista de paraules |
-| `tst_contract-risky.pdf` + `tst_words-risky.csv` | Un contracte amb problemes plantats (embargament, llogater, pagament en efectiu, sense certificat energètic…) i la seva llista de paraules |
-| `tst_checklist-compraventa.csv` · `.pdf` | Una llista de control de 22 elements per a una compravenda, en taula i en document |
+| `1-contract-to-anonymize.pdf` + `2-words-to-remove.csv` | Un contracte de compravenda força complet (en castellà) i la seva llista de paraules |
+| `3-risky-contract-to-anonymize.pdf` + `4-risky-words-to-remove.csv` | Un contracte amb problemes plantats (embargament, llogater, pagament en efectiu, sense certificat energètic…) i la seva llista de paraules |
+| `5-checklist-to-assess.csv` + `.pdf` | Una llista de control de 22 elements per a una compravenda, en taula i en document |
 
 Descarrega’ls i, a dRisk:
 
-1. **Anonimitzar:** obre un contracte, carrega la seva llista de paraules, tria **[MARCADOR]**, fes clic a
-   **Cerca coincidències**, després a **Aplica i verifica** i a **Afegeix a l’espai de treball**. Repeteix-ho amb
-   l’altre contracte.
-2. **Comprovar:** escriu el codi d’accés, marca la casella de consentiment, carrega la llista de control i fes clic
-   a **Comprova**.
+1. **Anonimitzar:** obre `1-contract-to-anonymize.pdf`, carrega `2-words-to-remove.csv`, tria **[MARCADOR]**, fes
+   clic a **Cerca coincidències**, després a **Aplica i verifica** i a **Afegeix a l’espai de treball**. Repeteix-ho
+   amb els fitxers 3 i 4.
+2. **Comprovar:** escriu el codi d’accés, marca la casella de consentiment, carrega `5-checklist-to-assess.csv` (o el
+   `.pdf`) i fes clic a **Comprova**.
 3. **Valorar:** compara els dos contractes i fes clic a qualsevol 🔴 o 🟡 per veure la cita que el justifica.
 
 També pots deixar anar PDF o llistes `.csv` a qualsevol lloc de la pàgina.
