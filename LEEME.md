@@ -9,7 +9,7 @@ sensibles de archivos PDF. Funciona **por completo en tu navegador**: los docume
 
 Disponible en inglés, catalán y castellano.
 
-👉 **Abrir dRisk:** _el enlace se añadirá tras el primer despliegue_
+👉 **Abrir dRisk: [dd-risk.vercel.app](https://dd-risk.vercel.app/)**
 
 ¿Prefieres una aplicación que funcione por completo sin conexión? Usa [Anonimizator](https://github.com/saraidiazr/anonimizator),
 la versión de escritorio para Windows y Mac.

@@ -9,7 +9,7 @@ sensitive data from PDF files. It runs **entirely in your browser**: your docume
 
 Available in English, Català and Castellano.
 
-👉 **Open dRisk:** _link added after the first deployment_
+👉 **Open dRisk: [dd-risk.vercel.app](https://dd-risk.vercel.app/)**
 
 Prefer an app that works fully offline? Use [Anonimizator](https://github.com/saraidiazr/anonimizator), the desktop
 version for Windows and Mac.

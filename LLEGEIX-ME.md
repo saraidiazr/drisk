@@ -9,7 +9,7 @@ de fitxers PDF. Funciona **del tot al teu navegador**: els documents no es pugen
 
 Disponible en anglès, català i castellà.
 
-👉 **Obre dRisk:** _l’enllaç s’afegirà després del primer desplegament_
+👉 **Obre dRisk: [dd-risk.vercel.app](https://dd-risk.vercel.app/)**
 
 Prefereixes una aplicació que funcioni del tot sense connexió? Fes servir [Anonimizator](https://github.com/saraidiazr/anonimizator),
 la versió d’escriptori per a Windows i Mac.
