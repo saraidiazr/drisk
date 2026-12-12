@@ -55,8 +55,13 @@ export function parseTermsCsv(text) {
 
 const quote = (s) => (/[;"\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
 
-/** The text -> placeholder map, in the same format it is loaded (UTF-8 with BOM, for Excel). */
-export function mappingCsv(pairs) {
-  const body = [CSV_HEADER, ...pairs].map((r) => r.map(quote).join(SEP)).join("\r\n") + "\r\n";
+/** Rows as a ';' CSV that Excel opens well (UTF-8 with BOM, CRLF). */
+export function writeCsv(rows) {
+  const body = rows.map((r) => r.map((c) => quote(String(c ?? ""))).join(SEP)).join("\r\n") + "\r\n";
   return new TextEncoder().encode("\uFEFF" + body);
+}
+
+/** The text -> placeholder map, in the same format it is loaded. */
+export function mappingCsv(pairs) {
+  return writeCsv([CSV_HEADER, ...pairs]);
 }

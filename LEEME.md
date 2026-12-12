@@ -4,8 +4,14 @@
 
 dRisk es un conjunto de herramientas para la due diligence: **anonimizar → contrastar con una lista de control → evaluar el riesgo**.
 
-**El paso 1, la anonimización, ya está disponible.** Elimina nombres, DNI, teléfonos, cuentas bancarias y otros datos
-sensibles de archivos PDF. Funciona **por completo en tu navegador**: los documentos no se suben ni se envían a ningún sitio.
+Funciona en tres pasos, uno por pestaña:
+
+1. **Anonimizar:** elimina nombres, DNI, teléfonos, cuentas bancarias y otros datos sensibles de contratos en PDF,
+   **por completo en tu navegador**.
+2. **Comprobar:** contrasta los contratos anonimizados con una lista de control (CSV o PDF) con Claude y da un
+   semáforo a cada elemento.
+3. **Valorar:** la visión de conjunto del riesgo de todos tus contratos (🔴 riesgo alto, 🟡 revisar, 🟢 correcto), con
+   acceso directo a la cita exacta que justifica cada alerta.
 
 Disponible en inglés, catalán y castellano.
 
@@ -18,19 +24,25 @@ la versión de escritorio para Windows y Mac.
 
 ## Pruébala con los archivos de muestra
 
-La carpeta [`sample/`](sample/) tiene un contrato de compraventa de vivienda ficticio para hacer pruebas.
-Todos los nombres, DNI y cuentas son inventados. Descarga los dos archivos y, en dRisk:
+La carpeta [`sample/`](sample/) tiene todo lo necesario para hacer pruebas. Todos los nombres, DNI y cuentas son inventados.
 
-1. Pulsa **Abrir PDF…** y elige `tst_contract-to-anonimizate.pdf`.
-2. Pulsa **Cargar .csv** y elige `tst_words-to-anonimizate.csv`.
-3. En **Cómo tapar**, elige **[MARCADOR]**.
-4. Pulsa **Buscar coincidencias**, después **Aplicar y verificar** y por último **Descargar PDF anonimizado**.
+| Archivo | Qué es |
+|---|---|
+| `tst_contract-to-anonimizate.pdf` + `tst_words-to-anonimizate.csv` | Un contrato de compraventa bastante completo y su lista de palabras |
+| `tst_contract-risky.pdf` + `tst_words-risky.csv` | Un contrato con problemas plantados (embargo, inquilino, pago en efectivo, sin certificado energético…) y su lista de palabras |
+| `tst_checklist-compraventa.csv` · `.pdf` | Una lista de control de 22 elementos para una compraventa, en tabla y en documento |
 
-Los nombres se sustituyen por `[SELLER_1]`, `[BUYER_1]`, etc., y los DNI, teléfonos y correos por `[DNI_1]`, `[PHONE_1]`…
+Descárgalos y, en dRisk:
 
-También puedes soltar un PDF o una lista `.csv` en cualquier parte de la página.
+1. **Anonimizar:** abre un contrato, carga su lista de palabras, elige **[MARCADOR]**, pulsa **Buscar
+   coincidencias**, después **Aplicar y verificar** y **Añadir al espacio de trabajo**. Repite con el otro contrato.
+2. **Comprobar:** escribe el código de acceso, marca la casilla de consentimiento, carga la lista de control y pulsa
+   **Comprobar**.
+3. **Valorar:** compara los dos contratos y pulsa cualquier 🔴 o 🟡 para ver la cita que lo justifica.
 
-## Cómo se usa
+También puedes soltar PDF o listas `.csv` en cualquier parte de la página.
+
+## 1 · Anonimizar
 
 1. Elige el idioma arriba a la derecha: **English**, **Català** o **Castellano**.
 2. Pulsa **Abrir PDF…** y elige el documento.
@@ -79,12 +91,63 @@ texto eliminado. Está listo para dárselo a un modelo de lenguaje en los pasos 
 
 Nunca contiene el mapa y se comprueba igual que el PDF: si apareciera algún texto eliminado, la exportación se bloquea.
 
+## 2 · Comprobar con una lista de control
+
+1. Escribe el **código de acceso** (pídeselo al administrador de dRisk) y marca la casilla de consentimiento.
+2. Carga la lista de control:
+   - **CSV**: cinco columnas separadas por punto y coma. `severity` es `mandatory`, `important` u `optional`
+     (también *obligatorio/obligatori*, *importante/important*, *opcional*).
+     ```
+     id;category;requirement;how_to_check;severity
+     D01;Documentación;Certificado de eficiencia energética;Consta que se entrega y su calificación;mandatory
+     ```
+   - **PDF**: Claude lee el documento y propone los elementos y su gravedad. **Revísalos** antes de comprobar: la
+     gravedad decide entre rojo y amarillo.
+3. Si hace falta, edita, añade o quita elementos en la tabla (**Descargar como CSV** guarda la versión revisada),
+   elige los contratos y pulsa **Comprobar**.
+
+   Los contratos se comprueban **en paralelo, de 4 en 4**, así que comprobar varios tarda casi lo mismo que comprobar
+   uno: unos 25–30 segundos por tanda (leer una lista de control en PDF añade unos 15 segundos).
+
+Para cada elemento, Claude indica un resultado y cita el contrato literalmente. El color lo decide una regla fija, no
+el modelo:
+
+| Resultado | obligatorio | importante | opcional |
+|---|---|---|---|
+| Se cumple | 🟢 | 🟢 | 🟢 |
+| Se incumple | 🔴 | 🔴 | 🟡 |
+| Parcial o ambiguo | 🟡 | 🟡 | 🟡 |
+| No consta | 🔴 | 🟡 | 🟡 |
+
+Después dRisk busca cada cita en el texto anonimizado. Si una cita no está, el elemento se marca como no verificado y
+nunca se muestra en 🟢.
+
+## 3 · Valorar
+
+- **Resumen:** cuántos contratos son 🔴, 🟡 y 🟢, y las alertas rojas más frecuentes.
+- **Contratos:** resultado, recuentos y fecha de cada contrato, con descargas (PDF anonimizado, JSON para LLM).
+- **Matriz:** contratos × elementos de la lista, para ver patrones de un vistazo. Pulsa una celda para abrirla.
+- **Detalle:** cada elemento con su resultado y motivo. **Ver en el texto** lleva a la cita resaltada en el texto
+  anonimizado. **Descargar informe** guarda el resultado en JSON.
+
+El semáforo general de un contrato es rojo si algún elemento es rojo, amarillo si alguno es amarillo y verde en caso contrario.
+
+### Espacio de trabajo
+
+Los contratos que añades y sus resultados solo se guardan en esta pestaña del navegador. **Guardar espacio de
+trabajo** los descarga en un único archivo `.json` (contratos anonimizados y resultados, nunca el mapa) y **Abrir
+espacio de trabajo** los recupera más adelante o en otro ordenador.
+
 ## Privacidad
 
-- **No se sube nada.** El PDF se abre, se anonimiza, se comprueba y se descarga dentro de tu navegador. La política de
-  seguridad del sitio prohíbe que la página envíe datos a cualquier otro servidor; puedes comprobarlo tú mismo en las
-  herramientas para desarrolladores del navegador (pestaña Red).
-- **No se guarda nada:** ni cuenta, ni historial, ni cookies, ni analíticas. Al cerrar la pestaña se olvida todo.
+- **La anonimización se hace en tu navegador.** El PDF se abre, se anonimiza, se comprueba y se descarga en tu
+  ordenador. La política de seguridad del sitio solo permite que la página se comunique con dRisk; puedes comprobarlo
+  en las herramientas para desarrolladores del navegador (pestaña Red).
+- **Solo se analiza texto anonimizado.** En **Comprobar**, con tu consentimiento, dRisk envía el texto anonimizado de
+  los contratos seleccionados y la lista de control a Claude (Anthropic) a través del servidor de dRisk. Nunca el PDF
+  original ni el mapa. El servidor no lo guarda ni lo registra.
+- **No se guarda nada:** ni cuenta, ni historial, ni cookies, ni analíticas. Al cerrar la pestaña se olvida todo,
+  salvo que guardes el archivo del espacio de trabajo.
 - **Nunca modifica el PDF original.** Solo crea los archivos que tú descargas.
 - **El texto se borra del archivo**, no solo se tapa con una caja negra. También se limpian los datos ocultos:
   metadatos, comentarios, campos de formulario, enlaces, marcadores y adjuntos.
@@ -100,6 +163,8 @@ Nunca contiene el mapa y se comprueba igual que el PDF: si apareciera algún tex
 | «Las páginas … no contienen texto» | Son páginas escaneadas (imágenes) y no se puede buscar texto en ellas. Revísalas a mano antes de compartir el documento. |
 | Un ordenador de empresa bloquea el sitio | Puede que el equipo informático filtre webs nuevas. Pídeles que la autoricen o usa [Anonimizator](https://github.com/saraidiazr/anonimizator). |
 | Los PDF muy grandes van lentos | Todo funciona en tu ordenador: cierra otras pestañas pesadas o divide el PDF. |
+| «Código de acceso incorrecto» o «El servidor aún no está configurado» | Pide el código al administrador de dRisk o que termine de configurar el servidor (ver «Configuración de Claude» más abajo). |
+| Un elemento dice «La cita no se ha encontrado en el texto» | La cita de Claude no coincide literalmente con el contrato. Revisa ese elemento a mano. |
 
 ---
 
@@ -111,7 +176,10 @@ Nunca contiene el mapa y se comprueba igual que el PDF: si apareciera algún tex
 | [`src/worker.js`](src/worker.js) | Ejecuta el motor en un Web Worker y guarda el estado del documento abierto |
 | [`src/app.js`](src/app.js) · [`src/i18n.js`](src/i18n.js) | Interfaz y textos en los tres idiomas |
 | [`src/text.js`](src/text.js) · [`src/csv.js`](src/csv.js) | Búsqueda de texto, marcadores y el formato CSV con `;` |
-| [`tests/`](tests/) | Pruebas del motor, incluida la paridad con el motor Python de Anonimizator con la muestra |
+| [`src/checklist.js`](src/checklist.js) | Lectura de la lista de control, la regla del semáforo y la verificación de citas |
+| [`src/tab-check.js`](src/tab-check.js) · [`src/tab-dash.js`](src/tab-dash.js) · [`src/workspace.js`](src/workspace.js) | Pestañas Comprobar y Valorar, y el espacio de trabajo |
+| [`api/`](api/) | Funciones del servidor que llaman a Claude: `check.js` y `extract-checklist.js` |
+| [`tests/`](tests/) | Pruebas del motor (paridad con el motor Python de Anonimizator), pruebas de la lista y de la API con un Claude simulado, y la hoja de respuestas de las muestras |
 | [`vercel.json`](vercel.json) | Configuración del alojamiento y cabeceras de seguridad |
 
 Requiere Node.js 20.19 o posterior.
@@ -119,10 +187,23 @@ Requiere Node.js 20.19 o posterior.
 ```
 npm install
 npm run dev       # servidor local de desarrollo
-npm test          # pruebas del motor
+npm test          # pruebas (sin llamar a Claude)
 npm run build     # versión de producción en dist/
 npm run preview   # sirve la versión de producción con las mismas cabeceras de seguridad
 ```
+
+### Configuración de Claude
+
+El paso **Comprobar** necesita dos variables de entorno: en Vercel (**Settings → Environment Variables**) y, para
+probarlo en local, en un archivo `.env.local`, que nunca se sube al repositorio.
+
+| Variable | Valor |
+|---|---|
+| `ANTHROPIC_API_KEY` | Una clave de la API de Anthropic, idealmente de un espacio de trabajo propio con un límite de gasto mensual |
+| `DRISK_ACCESS_CODE` | El código que los usuarios piloto escriben en la pestaña **Comprobar** |
+
+`npm run dev` y `npm run preview` sirven las funciones en local. Para probar todo el flujo sin llamar a Claude,
+arráncalos con `DRISK_FAKE_CLAUDE=1`: responde un Claude simulado (solo en local, nunca en Vercel).
 
 El motor es una adaptación de `redactor.py` de Anonimizator. Las pruebas comprueban que ambos encuentran los mismos
 textos, asignan los mismos marcadores y pasan la misma verificación con el contrato de muestra.

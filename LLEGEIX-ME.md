@@ -4,8 +4,14 @@
 
 dRisk és un conjunt d’eines per a la due diligence: **anonimitzar → contrastar amb una llista de control → avaluar el risc**.
 
-**El pas 1, l’anonimització, ja està disponible.** Elimina noms, DNI, telèfons, comptes bancaris i altres dades sensibles
-de fitxers PDF. Funciona **del tot al teu navegador**: els documents no es pugen ni s’envien enlloc.
+Funciona en tres passos, un per pestanya:
+
+1. **Anonimitzar:** elimina noms, DNI, telèfons, comptes bancaris i altres dades sensibles de contractes en PDF,
+   **del tot al teu navegador**.
+2. **Comprovar:** contrasta els contractes anonimitzats amb una llista de control (CSV o PDF) amb Claude i dona un
+   semàfor a cada element.
+3. **Valorar:** la visió de conjunt del risc de tots els contractes (🔴 risc alt, 🟡 cal revisar, 🟢 correcte), amb
+   accés directe a la cita exacta que justifica cada alerta.
 
 Disponible en anglès, català i castellà.
 
@@ -18,19 +24,26 @@ la versió d’escriptori per a Windows i Mac.
 
 ## Prova-la amb els fitxers de mostra
 
-La carpeta [`sample/`](sample/) té un contracte de compravenda d’habitatge fictici (en castellà) per fer proves.
-Tots els noms, DNI i comptes són inventats. Descarrega els dos fitxers i, a dRisk:
+La carpeta [`sample/`](sample/) té tot el necessari per fer proves. Tots els noms, DNI i comptes són inventats.
 
-1. Fes clic a **Obre un PDF…** i tria `tst_contract-to-anonimizate.pdf`.
-2. Fes clic a **Carrega un .csv** i tria `tst_words-to-anonimizate.csv`.
-3. A **Com tapar-ho**, tria **[MARCADOR]**.
-4. Fes clic a **Cerca coincidències**, després a **Aplica i verifica** i finalment a **Descarrega el PDF anonimitzat**.
+| Fitxer | Què és |
+|---|---|
+| `tst_contract-to-anonimizate.pdf` + `tst_words-to-anonimizate.csv` | Un contracte de compravenda força complet (en castellà) i la seva llista de paraules |
+| `tst_contract-risky.pdf` + `tst_words-risky.csv` | Un contracte amb problemes plantats (embargament, llogater, pagament en efectiu, sense certificat energètic…) i la seva llista de paraules |
+| `tst_checklist-compraventa.csv` · `.pdf` | Una llista de control de 22 elements per a una compravenda, en taula i en document |
 
-Els noms se substitueixen per `[SELLER_1]`, `[BUYER_1]`, etc., i els DNI, telèfons i correus per `[DNI_1]`, `[PHONE_1]`…
+Descarrega’ls i, a dRisk:
 
-També pots deixar anar un PDF o una llista `.csv` a qualsevol lloc de la pàgina.
+1. **Anonimitzar:** obre un contracte, carrega la seva llista de paraules, tria **[MARCADOR]**, fes clic a
+   **Cerca coincidències**, després a **Aplica i verifica** i a **Afegeix a l’espai de treball**. Repeteix-ho amb
+   l’altre contracte.
+2. **Comprovar:** escriu el codi d’accés, marca la casella de consentiment, carrega la llista de control i fes clic
+   a **Comprova**.
+3. **Valorar:** compara els dos contractes i fes clic a qualsevol 🔴 o 🟡 per veure la cita que el justifica.
 
-## Com s’utilitza
+També pots deixar anar PDF o llistes `.csv` a qualsevol lloc de la pàgina.
+
+## 1 · Anonimitzar
 
 1. Tria l’idioma a dalt a la dreta: **English**, **Català** o **Castellano**.
 2. Fes clic a **Obre un PDF…** i tria el document.
@@ -79,12 +92,63 @@ text eliminat. Està a punt per donar-lo a un model de llenguatge per als passos
 
 No conté mai el mapa i es comprova igual que el PDF: si hi aparegués algun text eliminat, l’exportació es bloqueja.
 
+## 2 · Comprovar amb una llista de control
+
+1. Escriu el **codi d’accés** (demana’l a l’administrador de dRisk) i marca la casella de consentiment.
+2. Carrega la llista de control:
+   - **CSV**: cinc columnes separades per punt i coma. `severity` és `mandatory`, `important` o `optional`
+     (també *obligatori/obligatorio*, *important/importante*, *opcional*).
+     ```
+     id;category;requirement;how_to_check;severity
+     D01;Documentación;Certificado de eficiencia energética;Consta que se entrega y su calificación;mandatory
+     ```
+   - **PDF**: Claude llegeix el document i en proposa els elements i la gravetat. **Revisa’ls** abans de comprovar:
+     la gravetat decideix entre vermell i groc.
+3. Si cal, edita, afegeix o treu elements a la taula (**Descarrega com a CSV** en desa la versió revisada), tria els
+   contractes i fes clic a **Comprova**.
+
+   Els contractes es comproven **en paral·lel, de 4 en 4**, de manera que comprovar-ne diversos triga gairebé el
+   mateix que comprovar-ne un: uns 25–30 segons per tanda (llegir una llista de control en PDF hi afegeix uns 15 segons).
+
+Per a cada element, Claude indica un resultat i cita el contracte literalment. El color el decideix una regla fixa,
+no el model:
+
+| Resultat | obligatori | important | opcional |
+|---|---|---|---|
+| Es compleix | 🟢 | 🟢 | 🟢 |
+| S’incompleix | 🔴 | 🔴 | 🟡 |
+| Parcial o ambigu | 🟡 | 🟡 | 🟡 |
+| No hi consta | 🔴 | 🟡 | 🟡 |
+
+Després dRisk busca cada cita al text anonimitzat. Si una cita no hi és, l’element es marca com a no verificat i mai
+no es mostra en 🟢.
+
+## 3 · Valorar
+
+- **Resum:** quants contractes són 🔴, 🟡 i 🟢, i les alertes vermelles més freqüents.
+- **Contractes:** resultat, recomptes i data de cada contracte, amb descàrregues (PDF anonimitzat, JSON per a LLM).
+- **Matriu:** contractes × elements de la llista, per veure patrons d’un cop d’ull. Fes clic a una cel·la per obrir-la.
+- **Detall:** cada element amb el resultat i el motiu. **Mostra al text** porta a la cita ressaltada al text
+  anonimitzat. **Descarrega l’informe** en desa el resultat en JSON.
+
+El semàfor general d’un contracte és vermell si algun element és vermell, groc si algun és groc i verd en cas contrari.
+
+### Espai de treball
+
+Els contractes que afegeixes i els seus resultats només es guarden en aquesta pestanya del navegador. **Desa l’espai
+de treball** els descarrega en un sol fitxer `.json` (contractes anonimitzats i resultats, mai el mapa) i **Obre
+l’espai de treball** els recupera més endavant o en un altre ordinador.
+
 ## Privacitat
 
-- **No es puja res.** El PDF s’obre, s’anonimitza, es comprova i es descarrega dins del teu navegador. La política de
-  seguretat del lloc prohibeix que la pàgina enviï dades a cap altre servidor; ho pots comprovar tu mateix a les eines
-  per a desenvolupadors del navegador (pestanya Xarxa).
-- **No es desa res:** ni compte, ni historial, ni galetes, ni analítiques. En tancar la pestanya s’oblida tot.
+- **L’anonimització es fa al teu navegador.** El PDF s’obre, s’anonimitza, es comprova i es descarrega al teu
+  ordinador. La política de seguretat del lloc només permet que la pàgina es comuniqui amb dRisk; ho pots comprovar
+  a les eines per a desenvolupadors del navegador (pestanya Xarxa).
+- **Només s’analitza text anonimitzat.** A **Comprovar**, amb el teu consentiment, dRisk envia el text anonimitzat
+  dels contractes seleccionats i la llista de control a Claude (Anthropic) a través del servidor de dRisk. Mai el PDF
+  original ni el mapa. El servidor no ho desa ni ho registra.
+- **No es desa res:** ni compte, ni historial, ni galetes, ni analítiques. En tancar la pestanya s’oblida tot, tret
+  que desis el fitxer de l’espai de treball.
 - **No modifica mai el PDF original.** Només crea els fitxers que tu descarreguis.
 - **El text s’esborra del fitxer**, no només es tapa amb una caixa negra. També es netegen les dades ocultes:
   metadades, comentaris, camps de formulari, enllaços, marcadors i adjunts.
@@ -100,6 +164,8 @@ No conté mai el mapa i es comprova igual que el PDF: si hi aparegués algun tex
 | «Les pàgines … no contenen text» | Són pàgines escanejades (imatges) i no s’hi pot cercar text. Revisa-les a mà abans de compartir el document. |
 | Un ordinador de l’empresa bloqueja el lloc | Pot ser que l’equip informàtic filtri webs noves. Demana’ls que l’autoritzin o fes servir [Anonimizator](https://github.com/saraidiazr/anonimizator). |
 | Els PDF molt grans van lents | Tot funciona al teu ordinador: tanca altres pestanyes pesades o divideix el PDF. |
+| «Codi d’accés incorrecte» o «El servidor encara no està configurat» | Demana el codi a l’administrador de dRisk o que acabi de configurar el servidor (vegeu «Configuració de Claude» més avall). |
+| Un element diu «La cita no s’ha trobat al text» | La cita de Claude no coincideix literalment amb el contracte. Revisa aquest element a mà. |
 
 ---
 
@@ -111,7 +177,10 @@ No conté mai el mapa i es comprova igual que el PDF: si hi aparegués algun tex
 | [`src/worker.js`](src/worker.js) | Executa el motor en un Web Worker i guarda l’estat del document obert |
 | [`src/app.js`](src/app.js) · [`src/i18n.js`](src/i18n.js) | Interfície i textos en els tres idiomes |
 | [`src/text.js`](src/text.js) · [`src/csv.js`](src/csv.js) | Cerca de text, marcadors i el format CSV amb `;` |
-| [`tests/`](tests/) | Proves del motor, inclosa la paritat amb el motor Python d’Anonimizator amb la mostra |
+| [`src/checklist.js`](src/checklist.js) | Lectura de la llista de control, la regla del semàfor i la verificació de cites |
+| [`src/tab-check.js`](src/tab-check.js) · [`src/tab-dash.js`](src/tab-dash.js) · [`src/workspace.js`](src/workspace.js) | Pestanyes Comprovar i Valorar, i l’espai de treball |
+| [`api/`](api/) | Funcions del servidor que criden Claude: `check.js` i `extract-checklist.js` |
+| [`tests/`](tests/) | Proves del motor (paritat amb el motor Python d’Anonimizator), proves de la llista i de l’API amb un Claude simulat, i el full de respostes de les mostres |
 | [`vercel.json`](vercel.json) | Configuració de l’allotjament i capçaleres de seguretat |
 
 Cal Node.js 20.19 o posterior.
@@ -119,10 +188,23 @@ Cal Node.js 20.19 o posterior.
 ```
 npm install
 npm run dev       # servidor local de desenvolupament
-npm test          # proves del motor
+npm test          # proves (sense cridar Claude)
 npm run build     # versió de producció a dist/
 npm run preview   # serveix la versió de producció amb les mateixes capçaleres de seguretat
 ```
+
+### Configuració de Claude
+
+El pas **Comprovar** necessita dues variables d’entorn: a Vercel (**Settings → Environment Variables**) i, per
+provar-ho en local, en un fitxer `.env.local`, que mai no es puja al repositori.
+
+| Variable | Valor |
+|---|---|
+| `ANTHROPIC_API_KEY` | Una clau de l’API d’Anthropic, idealment d’un espai de treball propi amb un límit de despesa mensual |
+| `DRISK_ACCESS_CODE` | El codi que els usuaris pilot escriuen a la pestanya **Comprovar** |
+
+`npm run dev` i `npm run preview` serveixen les funcions en local. Per provar tot el flux sense cridar Claude,
+inicia’ls amb `DRISK_FAKE_CLAUDE=1`: respon un Claude simulat (només en local, mai a Vercel).
 
 El motor és una adaptació de `redactor.py` d’Anonimizator. Les proves comproven que tots dos troben els mateixos textos,
 assignen els mateixos marcadors i passen la mateixa verificació amb el contracte de mostra.

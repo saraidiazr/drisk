@@ -128,14 +128,8 @@ const handlers = {
 
   /** Anonymized text page by page, for an LLM. Never contains the mapping. */
   llm({ fileName }) {
-    if (!(S.result && S.resultOk)) return err("no_result");
-    const pages = E.anonymizedText(S.data, S.applied.matches, S.applied.replace, S.password);
-    // Same check as for the PDF: none of the removed texts may appear in the exported text.
-    const removed = [...new Set(S.applied.matches.map((m) => m.text))];
-    for (const t of removed) {
-      const re = E.termRegex(t, ...S.settings);
-      if (pages.some((p) => { re.lastIndex = 0; return re.test(p.text); })) return err("llm_leak", { text: t });
-    }
+    const pages = anonymizedPages();
+    if (pages.error) return pages;
     const json = {
       document: fileName,
       pages,
@@ -145,7 +139,35 @@ const handlers = {
     };
     return { bytes: new TextEncoder().encode(JSON.stringify(json, null, 2) + "\n"), name: S.name };
   },
+
+  /** Everything the workspace keeps of a verified result: anonymized PDF + text. Never the mapping. */
+  snapshot() {
+    const pages = anonymizedPages();
+    if (pages.error) return pages;
+    return { bytes: S.result.slice(), pages, placeholders: S.usedPlaceholders, name: S.name };
+  },
+
+  /** Text of any PDF (a checklist), without touching the open contract. */
+  pdfText({ bytes }) {
+    let doc;
+    try { doc = E.openPdf(bytes); } catch (e) { return err(e instanceof E.PasswordRequired ? "checklist_password" : "bad_pdf"); }
+    doc.destroy?.();
+    const pages = E.pagesText(bytes);
+    if (!pages.some((p) => p.text.trim())) return err("checklist_no_text");
+    return { pages };
+  },
 };
+
+/** Reading-order anonymized text, checked like the PDF: none of the removed texts may appear in it. */
+function anonymizedPages() {
+  if (!(S.result && S.resultOk)) return err("no_result");
+  const pages = E.anonymizedText(S.data, S.applied.matches, S.applied.replace, S.password);
+  for (const t of new Set(S.applied.matches.map((m) => m.text))) {
+    const re = E.termRegex(t, ...S.settings);
+    if (pages.some((p) => { re.lastIndex = 0; return re.test(p.text); })) return err("llm_leak", { text: t });
+  }
+  return pages;
+}
 
 self.onmessage = ({ data: { id, method, args } }) => {
   let result;

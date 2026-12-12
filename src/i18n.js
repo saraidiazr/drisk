@@ -149,3 +149,7 @@ export const I18N = {
     preset_telefono: "Teléfono", preset_email: "Correo electrónico", preset_catastro: "Referencia catastral",
   },
 };
+
+// Workspace, checklist cross-check and assessment texts live in their own file.
+import { WS } from "./i18n-workspace.js";
+for (const l of Object.keys(I18N)) Object.assign(I18N[l], WS[l]);

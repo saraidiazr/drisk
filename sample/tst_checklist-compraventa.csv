@@ -1,0 +1,23 @@
+﻿id;category;requirement;how_to_check;severity
+P01;Partes;Identificación de la parte vendedora;Constan el nombre completo y el DNI/NIE de cada persona vendedora;mandatory
+P02;Partes;Identificación de la parte compradora;Constan el nombre completo y el DNI/NIE de cada persona compradora;mandatory
+P03;Partes;Capacidad y representación;Consta que cada parte actúa en su propio nombre o, si actúa un representante, el poder o documento que acredita su representación;important
+I01;Inmueble;Descripción del inmueble;Constan la dirección, la superficie y los anejos (garaje, trastero) del inmueble;mandatory
+I02;Inmueble;Datos registrales;Constan el Registro de la Propiedad, tomo, libro, folio y número de finca;mandatory
+I03;Inmueble;Referencia catastral;Consta la referencia catastral del inmueble;mandatory
+I04;Inmueble;Título de la parte vendedora;Consta cómo adquirió la parte vendedora el inmueble (escritura, fecha y notario);important
+C01;Cargas;Cargas declaradas y su cancelación;Se declaran las hipotecas, embargos u otras cargas y se indica cómo y cuándo se cancelarán antes o en la escritura. Una carga que asuma la parte compradora sin descontarla del precio es un incumplimiento;mandatory
+C02;Cargas;Libre de arrendatarios y ocupantes;Consta que el inmueble se entrega libre de arrendatarios y ocupantes;important
+E01;Precio;Precio cierto;Consta el precio total de la compraventa;mandatory
+E02;Precio;Forma y calendario de pago;Constan los importes, las fechas y los medios de cada pago;mandatory
+A01;Arras;Tipo de arras definido;Se indica si las arras son penitenciales (art. 1454 del Código Civil), confirmatorias o penales, y qué ocurre si una parte desiste;mandatory
+F01;Plazos;Plazo para la escritura pública;Consta una fecha límite concreta para otorgar la escritura pública;mandatory
+D01;Documentación;Certificado de eficiencia energética;Consta que se entrega el certificado de eficiencia energética y su calificación;mandatory
+D02;Documentación;Situación urbanística;Consta que el inmueble tiene licencia de primera ocupación o cédula de habitabilidad y que no hay expedientes de infracción urbanística;important
+D03;Documentación;Deudas con la comunidad de propietarios;Consta el certificado de estar al corriente de pago con la comunidad (art. 9 de la Ley de Propiedad Horizontal). Deudas pendientes que pasen a la parte compradora son un incumplimiento;important
+G01;Gastos;Reparto de gastos e impuestos;Se reparten la plusvalía municipal, el ITP, la notaría, el registro y el IBI;important
+K01;KYC;Origen de los fondos;Los pagos se hacen por medios trazables (transferencia, cheque nominativo o préstamo) y se identifican las cuentas de origen;mandatory
+K02;KYC;Pagos en efectivo;No se paga en efectivo ninguna cantidad igual o superior a 1.000 € (Ley 7/2012 modificada por la Ley 11/2021);mandatory
+K03;KYC;Titular real de personas jurídicas;Si una parte es una sociedad, consta quién es su titular real (Ley 10/2010). Si todas las partes son personas físicas, se cumple;important
+K04;KYC;Personas con responsabilidad pública;Las partes declaran si son o no personas con responsabilidad pública (PRP);important
+L01;Legal;Ley aplicable y jurisdicción;Constan la ley aplicable y los juzgados competentes;optional

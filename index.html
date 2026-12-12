@@ -29,7 +29,19 @@
     </div>
   </header>
 
-  <div class="layout">
+  <nav class="tabs" aria-label="Steps">
+    <button class="tab on" data-tab="anon"><span class="step">1</span><span data-i18n="tab_anon"></span></button>
+    <button class="tab" data-tab="check"><span class="step">2</span><span data-i18n="tab_check"></span></button>
+    <button class="tab" data-tab="dash"><span class="step">3</span><span data-i18n="tab_dash"></span></button>
+    <div class="tabs-right">
+      <span class="ws-count" id="wsCount"></span>
+      <button class="link" id="btnWsOpen" data-i18n="ws_open"></button>
+      <input type="file" id="wsInput" accept=".json,application/json" hidden>
+      <button class="link" id="btnWsSave" data-i18n="ws_save"></button>
+    </div>
+  </nav>
+
+  <div class="layout tab-panel" id="tab-anon">
     <!-- ================= panel lateral ================= -->
     <aside>
       <section>
@@ -139,11 +151,96 @@
             <button class="btn primary" id="btnApply" data-i18n="apply"></button>
             <button class="btn primary" id="btnSave" hidden data-i18n="save"></button>
             <button class="btn" id="btnLlm" hidden data-i18n="export_llm"></button>
+            <button class="btn accent" id="btnAddWs" hidden data-i18n="add_ws"></button>
           </div>
           <div id="report"></div>
         </section>
       </div>
     </main>
+  </div>
+
+  <!-- ================= 2 · check ================= -->
+  <div class="page-panel tab-panel" id="tab-check" hidden>
+    <section class="card">
+      <h2><span class="step">A</span><span data-i18n="access_h"></span></h2>
+      <div class="access-row">
+        <label class="field" for="accessCode" data-i18n="access_code"></label>
+        <input type="password" id="accessCode" autocomplete="off">
+        <span class="hint-inline" data-i18n="access_hint"></span>
+      </div>
+      <label class="check consent"><input type="checkbox" id="consent"> <span data-i18n="consent"></span></label>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2><span class="step">B</span><span data-i18n="cl_h"></span></h2>
+        <div class="links">
+          <button class="link" id="btnClLoad" data-i18n="cl_load"></button>
+          <input type="file" id="clInput" accept=".csv,text/csv,.pdf,application/pdf" hidden>
+          <button class="link" id="btnClAdd" data-i18n="cl_add"></button>
+          <button class="link" id="btnClCsv" data-i18n="cl_download"></button>
+        </div>
+      </div>
+      <div id="clInfo" class="muted"></div>
+      <div id="clNotes"></div>
+      <div class="tablewrap tall">
+        <table class="cl-table">
+          <thead><tr><th class="w-id" data-i18n="th_id"></th><th class="w-cat" data-i18n="th_category"></th><th data-i18n="th_requirement"></th><th data-i18n="th_how"></th><th class="w-sev" data-i18n="th_severity"></th><th class="check"></th></tr></thead>
+          <tbody id="clRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">C</span><span data-i18n="docs_h"></span></h2>
+      <div id="docList"></div>
+      <div class="actions">
+        <button class="btn primary" id="btnRun" data-i18n="run"></button>
+        <span id="runStatus" class="muted"></span>
+      </div>
+      <div id="checkReport"></div>
+    </section>
+  </div>
+
+  <!-- ================= 3 · assess ================= -->
+  <div class="page-panel tab-panel" id="tab-dash" hidden>
+    <div id="dashEmpty" class="empty"><h1 data-i18n="dash_h"></h1><p data-i18n="dash_empty"></p></div>
+    <div id="dash" class="work" hidden>
+      <div class="metrics five" id="dashTiles"></div>
+      <div class="dash-grid">
+        <section class="card">
+          <h2 data-i18n="contracts_h"></h2>
+          <div class="tablewrap"><table><thead><tr>
+            <th data-i18n="th_contract"></th><th data-i18n="th_result"></th><th data-i18n="th_counts"></th><th data-i18n="th_checked"></th><th data-i18n="th_actions"></th>
+          </tr></thead><tbody id="dashRows"></tbody></table></div>
+        </section>
+        <section class="card">
+          <h2 data-i18n="top_red_h"></h2>
+          <ol id="topRed" class="top-red"></ol>
+        </section>
+      </div>
+      <section class="card">
+        <h2 data-i18n="matrix_h"></h2>
+        <div class="tablewrap matrix-wrap"><table class="matrix" id="matrix"></table></div>
+      </section>
+      <section class="card" id="detail" hidden>
+        <div class="toolbar">
+          <h2 id="detailTitle"></h2>
+          <div class="links">
+            <span class="filters" id="detailFilters"></span>
+            <button class="link" id="btnReport" data-i18n="report_dl"></button>
+          </div>
+        </div>
+        <div id="detailMeta" class="muted"></div>
+        <div class="detail-grid">
+          <div class="tablewrap tall"><table><tbody id="detailRows"></tbody></table></div>
+          <div>
+            <div class="toolbar small"><h3 data-i18n="text_h"></h3><select id="textPage"></select></div>
+            <pre class="doc-text" id="docText"></pre>
+          </div>
+        </div>
+      </section>
+    </div>
   </div>
 
   <div class="busy" id="busy"><div class="busy-box"><div class="spinner"></div><p id="busyMsg"></p></div></div>

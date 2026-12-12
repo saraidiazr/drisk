@@ -1,0 +1,8 @@
+﻿source;placeholder
+Rosa Valverde Quintana;SELLER_1
+Tomás Iriarte Gallego;BUYER_REPRESENTATIVE
+Inversiones Ficticias Norte;BUYER_COMPANY
+Julián Morcillo Paz;TENANT_1
+Avenida del Puerto Imaginario, 31, 4.º 2.ª;SELLER_ADDRESS
+Calle de las Acacias Inventadas;PROPERTY_STREET
+re:finca registral n\.º\s*[\d.]+;REGISTRY_NO

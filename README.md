@@ -4,8 +4,14 @@
 
 dRisk is a due-diligence toolkit: **anonymize → cross-check against a checklist → risk assessment**.
 
-**Step 1, anonymization, is available now.** It removes names, ID numbers, phone numbers, bank accounts and other
-sensitive data from PDF files. It runs **entirely in your browser**: your documents are never uploaded or sent anywhere.
+It works in three steps, one per tab:
+
+1. **Anonymize:** removes names, ID numbers, phone numbers, bank accounts and other sensitive data from PDF
+   contracts, **entirely in your browser**.
+2. **Check:** cross-checks the anonymized contracts against a checklist (CSV or PDF) with Claude, and gives every
+   item a traffic light.
+3. **Assess:** the risk overview of all your contracts (🔴 high risk, 🟡 needs review, 🟢 clear), with a jump
+   to the exact quote behind each flag.
 
 Available in English, Català and Castellano.
 
@@ -18,19 +24,24 @@ version for Windows and Mac.
 
 ## Try it with the sample files
 
-The [`sample/`](sample/) folder has a fictional Spanish house sale contract to test with. Every name, ID and
-account number in it is invented. Download both files, then in dRisk:
+The [`sample/`](sample/) folder has everything to test with. Every name, ID and account number in it is invented.
 
-1. Click **Open PDF…** and choose `tst_contract-to-anonimizate.pdf`.
-2. Click **Load .csv** and choose `tst_words-to-anonimizate.csv`.
-3. Under **How to cover**, choose **[PLACEHOLDER]**.
-4. Click **Find matches**, then **Apply and verify**, then **Download anonymized PDF**.
+| File | What it is |
+|---|---|
+| `tst_contract-to-anonimizate.pdf` + `tst_words-to-anonimizate.csv` | A fairly complete house sale contract (in Spanish) and its word list |
+| `tst_contract-risky.pdf` + `tst_words-risky.csv` | A contract with planted problems (tax lien, tenant, cash payment, no energy certificate…) and its word list |
+| `tst_checklist-compraventa.csv` · `.pdf` | A 22-item checklist for a Spanish house sale, as a table and as a document |
 
-The names are replaced by `[SELLER_1]`, `[BUYER_1]` and so on, and IDs, phones and emails by `[DNI_1]`, `[PHONE_1]`…
+Download them, then in dRisk:
 
-You can also drop a PDF or a `.csv` list anywhere on the page.
+1. **Anonymize:** open a contract, load its word list, choose **[PLACEHOLDER]**, click **Find matches**, then
+   **Apply and verify**, then **Add to workspace**. Repeat with the other contract.
+2. **Check:** enter the access code, tick the consent box, load the checklist and click **Run check**.
+3. **Assess:** compare both contracts, and click any 🔴 or 🟡 to see the quote behind it.
 
-## How to use it
+You can also drop PDFs or `.csv` lists anywhere on the page.
+
+## 1 · Anonymize
 
 1. Choose your language at the top right: **English**, **Català** or **Castellano**.
 2. Click **Open PDF…** and pick the document.
@@ -79,12 +90,63 @@ removed text was. It’s ready to give to a language model for the next steps (c
 
 It never contains the mapping, and it’s checked like the PDF: if any removed text would appear in it, the export is blocked.
 
+## 2 · Check against a checklist
+
+1. Enter the **access code** (ask your dRisk administrator) and tick the consent box.
+2. Load the checklist:
+   - **CSV**: five columns separated by semicolons. `severity` is `mandatory`, `important` or `optional`
+     (also *obligatorio/obligatori*, *importante/important*, *opcional*).
+     ```
+     id;category;requirement;how_to_check;severity
+     D01;Documentación;Certificado de eficiencia energética;Consta que se entrega y su calificación;mandatory
+     ```
+   - **PDF**: Claude reads the document and proposes the items and their severity. **Review them** before running:
+     the severity decides between red and yellow.
+3. Edit, add or remove items in the table if needed (**Download as CSV** keeps the reviewed version), choose the
+   contracts and click **Run check**.
+
+   Contracts are checked **in parallel, 4 at a time**, so checking several takes about as long as checking one:
+   roughly 25–30 seconds per batch (reading a checklist PDF takes about 15 seconds more).
+
+For each item, Claude reports a finding and quotes the contract word for word. A fixed rule, not the model, decides
+the colour:
+
+| Finding | mandatory | important | optional |
+|---|---|---|---|
+| Satisfied | 🟢 | 🟢 | 🟢 |
+| Violated | 🔴 | 🔴 | 🟡 |
+| Partial or ambiguous | 🟡 | 🟡 | 🟡 |
+| Not found | 🔴 | 🟡 | 🟡 |
+
+dRisk then looks for every quote in the anonymized text. If a quote isn’t there, the item is marked as unverified
+and is never shown as 🟢.
+
+## 3 · Assess
+
+- **Summary:** how many contracts are 🔴, 🟡 and 🟢, and the most frequent red flags.
+- **Contracts:** result, counts and date of each contract, with downloads (anonymized PDF, LLM JSON).
+- **Matrix:** contracts × checklist items, to spot patterns at a glance. Click a cell to open it.
+- **Detail:** every item with its finding and reason. **Show in text** jumps to the highlighted quote in the
+  anonymized text. **Download report** saves the result as JSON.
+
+A contract’s overall light is red if any item is red, yellow if any is yellow, and green otherwise.
+
+### Workspace
+
+The contracts you add and their results stay in this browser tab only. **Save workspace** downloads them as one
+`.json` file (anonymized contracts and results, never the mapping), and **Open workspace** brings them back later
+or on another computer.
+
 ## Privacy
 
-- **Nothing is uploaded.** The PDF is opened, anonymized, checked and downloaded inside your browser. The site’s
-  security policy forbids the page from sending data to any other server; you can check it yourself in your
-  browser’s developer tools (Network tab).
-- **Nothing is stored:** no account, no history, no cookies, no analytics. Closing the tab forgets everything.
+- **Anonymizing happens in your browser.** The PDF is opened, anonymized, checked and downloaded on your computer.
+  The site’s security policy only lets the page talk to dRisk itself; you can check it in your browser’s developer
+  tools (Network tab).
+- **Only anonymized text is analysed.** In **Check**, after your consent, dRisk sends the anonymized text of the
+  selected contracts and the checklist to Claude (Anthropic) through dRisk’s server. Never the original PDF and
+  never the mapping. The server doesn’t store or log it.
+- **Nothing is stored:** no account, no history, no cookies, no analytics. Closing the tab forgets everything,
+  unless you save the workspace file.
 - **Never changes your original PDF.** The only files it creates are the ones you download.
 - **The text is deleted from the file**, not just hidden behind a black box. Hidden data is cleaned too:
   metadata, comments, form fields, links, bookmarks and attachments.
@@ -100,6 +162,8 @@ It never contains the mapping, and it’s checked like the PDF: if any removed t
 | “Pages … contain no text” | Those pages are scanned images, so their text can’t be searched. Check them by hand before sharing. |
 | A company computer blocks the site | Your IT team may filter new websites. Ask them to allow it, or use [Anonimizator](https://github.com/saraidiazr/anonimizator) instead. |
 | Very large PDFs are slow | Everything runs on your computer; close other heavy tabs, or split the PDF. |
+| “Wrong access code” or “The server isn’t configured yet” | Ask your dRisk administrator for the code, or to finish the server setup (see “Claude setup” below). |
+| An item says “The quote wasn’t found in the text” | Claude’s quote didn’t match the contract word for word. Check that item by hand. |
 
 ---
 
@@ -111,7 +175,10 @@ It never contains the mapping, and it’s checked like the PDF: if any removed t
 | [`src/worker.js`](src/worker.js) | Runs the engine in a Web Worker and keeps the open document’s state |
 | [`src/app.js`](src/app.js) · [`src/i18n.js`](src/i18n.js) | Interface and texts in the three languages |
 | [`src/text.js`](src/text.js) · [`src/csv.js`](src/csv.js) | Text matching, placeholders and the `;` CSV format |
-| [`tests/`](tests/) | Engine tests, including parity with Anonimizator’s Python engine on the sample |
+| [`src/checklist.js`](src/checklist.js) | Checklist reading, the traffic-light rule and quote verification |
+| [`src/tab-check.js`](src/tab-check.js) · [`src/tab-dash.js`](src/tab-dash.js) · [`src/workspace.js`](src/workspace.js) | Check and Assess tabs, and the workspace |
+| [`api/`](api/) | Serverless functions that call Claude: `check.js` and `extract-checklist.js` |
+| [`tests/`](tests/) | Engine tests (parity with Anonimizator’s Python engine), checklist and API tests with a simulated Claude, and the answer sheet for the samples |
 | [`vercel.json`](vercel.json) | Hosting settings and security headers |
 
 Requires Node.js 20.19 or later.
@@ -119,10 +186,23 @@ Requires Node.js 20.19 or later.
 ```
 npm install
 npm run dev       # local development server
-npm test          # engine tests
+npm test          # tests (no Claude calls)
 npm run build     # production build in dist/
 npm run preview   # serve the build with the same security headers as production
 ```
+
+### Claude setup
+
+The **Check** step needs two environment variables: in Vercel (**Settings → Environment Variables**) and, for local
+runs, in a `.env.local` file, which is never committed.
+
+| Variable | Value |
+|---|---|
+| `ANTHROPIC_API_KEY` | An Anthropic API key, ideally from its own workspace with a monthly spend limit |
+| `DRISK_ACCESS_CODE` | The code that pilot users type in the **Check** tab |
+
+`npm run dev` and `npm run preview` serve the functions locally. To try the whole flow without calling Claude, start
+them with `DRISK_FAKE_CLAUDE=1`: a simulated Claude answers instead (local only, never on Vercel).
 
 The engine is a port of Anonimizator’s `redactor.py`. The tests check that both find the same texts, assign the
 same placeholders and pass the same verification on the sample contract.

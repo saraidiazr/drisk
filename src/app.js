@@ -2,6 +2,9 @@
 import { I18N } from "./i18n.js";
 import { decodeCsv, parseTermsCsv } from "./csv.js";
 import { cleanPlaceholder, PRESETS } from "./text.js";
+import * as WS from "./workspace.js";
+import { initCheck } from "./tab-check.js";
+import { initDash } from "./tab-dash.js";
 
 const $ = (id) => document.getElementById(id);
 const state = { rows: [], selected: new Set(), pages: 0, applied: null, lastOk: false, presets: [],
@@ -48,12 +51,27 @@ function t(key, params = {}) {
   return s.replace(/\{(\w+)\}/g, (_, k) => (k in params ? esc(params[k]) : `{${k}}`));
 }
 
+/* tx(): the same text with parameters as plain text (for textContent, titles and confirm dialogs). */
+function tx(key, params = {}) {
+  const s = I18N[lang][key] ?? I18N.en[key] ?? key;
+  return s.replace(/\{(\w+)\}/g, (_, k) => (k in params ? String(params[k]) : `{${k}}`));
+}
+const LIGHT_EMOJI = { red: "🔴", yellow: "🟡", green: "🟢" };
+const lightLabel = (c) => `${LIGHT_EMOJI[c]} ${esc(tx("light_" + c))}`;
+
+const TAB_STEP = { anon: 1, check: 2, dash: 3 };
+function renderSubtitle() {
+  const tab = state.tab || "anon";
+  document.querySelector(".subtitle").textContent = tx("subtitle_tab", { n: TAB_STEP[tab], tab: tx("tab_" + tab) });
+}
+
 function applyStatic() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
   document.querySelectorAll("[data-i18n-ph]").forEach((el) => (el.placeholder = I18N[lang][el.dataset.i18nPh]));
   document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
   $("lang").value = lang;
+  renderSubtitle();
 }
 
 function busy(on, key = "busy") { $("busy").classList.toggle("on", on); $("busyMsg").textContent = t(key); }
@@ -113,6 +131,7 @@ async function setLang(l) {
   renderPresets();
   renderFile();
   if (!$("work").hidden) { renderWarn(); renderRows(); refreshPages(false); await renderPreview(); }
+  renderWsCount(); checkTab.render(); dashTab.render();
   if (state.report && state.report.kind === "err") state.report = null;   // old errors: gone
   renderReport();
 }
@@ -276,6 +295,7 @@ async function renderPreview() {
   $("afterPh").hidden = !!after;
   $("afterPh").textContent = state.applied && !fresh ? t("after_stale") : t("after_ph");
   $("btnSave").hidden = $("btnLlm").hidden = !(fresh && state.lastOk);
+  $("btnAddWs").hidden = !(fresh && state.lastOk) || state.addedSig === sig();
   if (state.applied && !fresh && state.report && state.report.kind !== "err") { state.report = null; renderReport(); }
 }
 $("page").onchange = renderPreview;
@@ -316,7 +336,60 @@ $("btnMap").onclick = async () => {
   showReport({ kind: "warn", type: "map_saved", path: name });
 };
 
+/* ---------------- workspace ---------------- */
+$("btnAddWs").onclick = async () => {
+  const s = sig();
+  const r = await call("snapshot", "busy_save");
+  if (!r) return;
+  const name = stem() + t("suffix") + ".pdf";
+  WS.addDoc({ name, pdf: r.bytes, pages: r.pages, placeholders: r.placeholders });
+  state.addedSig = s;
+  $("btnAddWs").hidden = true;
+  showReport({ kind: "ok", text: t("ws_added", { p: name }) });
+};
+
+function renderWsCount(msg) {
+  const n = WS.allDocs().length;
+  $("wsCount").innerHTML = msg ?? (n ? esc(n === 1 ? tx("ws_count_one") : tx("ws_count", { n })) : "");
+}
+let wsMsgTimer;
+function wsMessage(html) { renderWsCount(html); clearTimeout(wsMsgTimer); wsMsgTimer = setTimeout(() => renderWsCount(), 8000); }
+WS.onChange(() => renderWsCount());
+
+$("btnWsSave").onclick = () => {
+  if (!WS.allDocs().length) return wsMessage(esc(tx("ws_empty_save")));
+  const name = `drisk-workspace-${new Date().toISOString().slice(0, 10)}.json`;
+  download(WS.toFile(), name, "application/json");
+  wsMessage(t("ws_saved", { p: name }));
+};
+$("btnWsOpen").onclick = () => $("wsInput").click();
+$("wsInput").onchange = async (e) => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  busy(true, "busy_ws");
+  try { wsMessage(esc(tx("ws_opened", { n: WS.openFile(await f.text()) }))); }
+  catch { wsMessage(esc(tx("e_ws_file"))); }
+  finally { busy(false); }
+};
+
+/* ---------------- tabs ---------------- */
+function gotoTab(name) {
+  document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
+  document.querySelectorAll(".tab-panel").forEach((p) => (p.hidden = p.id !== `tab-${name}`));
+  state.tab = name;
+  renderSubtitle();
+  if (name === "dash") dashTab.render();
+}
+document.querySelectorAll(".tab").forEach((b) => (b.onclick = () => gotoTab(b.dataset.tab)));
+
+const ctx = { $, t, tx, esc, rpc, busy, download, lang: () => lang, has: (k) => k in I18N.en, lightLabel,
+              onChecked: () => gotoTab("dash") };
+const checkTab = initCheck(ctx);
+const dashTab = initDash(ctx);
+
 /* ---------------- start ---------------- */
 applyStatic();
 state.presets = Object.keys(PRESETS);
 renderPresets();
+checkTab.render();
+dashTab.render();
