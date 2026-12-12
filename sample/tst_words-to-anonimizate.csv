@@ -1,0 +1,10 @@
+﻿source;placeholder
+María del Carmen Fernández Ruiz;SELLER_1
+José Antonio Martínez Peña;SELLER_2
+Lucía Gómez Herrera;BUYER_1
+Andrés Navarro Sáez;BUYER_2
+Avenida de los Almendros Ficticios, 7, 2.º A;SELLERS_ADDRESS
+Calle de la Prueba Imaginaria, 112, 5.º D;BUYERS_ADDRESS
+Olivo Imaginario;PROPERTY_STREET
+Inmobiliaria Horizonte Ficticio;AGENCY
+re:finca registral n\.º\s*[\d.]+;REGISTRY_NO

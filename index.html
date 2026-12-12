@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="dRisk: remove names, IDs, phones, bank accounts and other sensitive data from PDFs, entirely in your browser.">
+<meta name="referrer" content="no-referrer">
+<title>dRisk</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles/drisk-palette.css">
+<link rel="stylesheet" href="/styles/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>
+        <rect x="7" y="12" width="10" height="2.5" fill="currentColor" stroke="none"/><rect x="7" y="16.5" width="6" height="2.5" fill="currentColor" stroke="none"/>
+      </svg>
+      dRisk <span class="subtitle" data-i18n="subtitle"></span>
+    </div>
+    <div class="top-right">
+      <span class="badge" data-i18n="badge"></span>
+      <select class="lang" id="lang" data-i18n-aria="language">
+        <option value="en">English</option>
+        <option value="ca">Català</option>
+        <option value="es">Castellano</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- ================= panel lateral ================= -->
+    <aside>
+      <section>
+        <h2><span class="step">1</span><span data-i18n="s1"></span></h2>
+        <button class="btn primary block" id="btnOpen" data-i18n="open"></button>
+        <div class="file" id="fileInfo" hidden></div>
+        <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden>
+        <div id="pwBox" hidden>
+          <label class="field" for="pw" data-i18n="pw_label"></label>
+          <div class="pw-row">
+            <input type="password" id="pw" autocomplete="off">
+            <button class="btn" id="btnUnlock" data-i18n="unlock"></button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="step">2</span><span data-i18n="s2"></span></h2>
+        <div class="row-between">
+          <label class="field" for="terms" data-i18n="terms_label"></label>
+          <button class="link" id="btnTerms" data-i18n="load_csv"></button>
+          <input type="file" id="csvInput" accept=".csv,text/csv" hidden>
+        </div>
+        <textarea id="terms" rows="6" data-i18n-ph="terms_ph"></textarea>
+        <div class="hint under" data-i18n="terms_hint"></div>
+        <label class="field" for="regexes" data-i18n="regex_label"></label>
+        <textarea id="regexes" rows="2" data-i18n-ph="regex_ph"></textarea>
+
+        <label class="field" data-i18n="auto"></label>
+        <div class="checks" id="presets"></div>
+
+        <label class="field" data-i18n="opts"></label>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="optAccents" checked> <span data-i18n="acc"></span></label>
+          <div class="hint" data-i18n="acc_hint"></div>
+          <label class="check"><input type="checkbox" id="optWhole" checked> <span data-i18n="whole"></span></label>
+          <div class="hint" data-i18n="whole_hint"></div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="step">3</span><span data-i18n="s3"></span></h2>
+        <div class="seg">
+          <input type="radio" name="style" id="stBox" value="box" checked><label for="stBox" data-i18n="st_box"></label>
+          <input type="radio" name="style" id="stLabel" value="label"><label for="stLabel" data-i18n="st_label"></label>
+          <input type="radio" name="style" id="stPh" value="placeholder"><label for="stPh" data-i18n="st_ph"></label>
+        </div>
+      </section>
+
+      <button class="btn primary block" id="btnScan" disabled data-i18n="scan"></button>
+    </aside>
+
+    <!-- ================= zona principal ================= -->
+    <main>
+      <div class="empty" id="empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>
+          <rect x="7" y="12" width="10" height="2.5" fill="currentColor" stroke="none"/><rect x="7" y="16.5" width="6" height="2.5" fill="currentColor" stroke="none"/>
+        </svg>
+        <h1 data-i18n="empty_h"></h1>
+        <p data-i18n="empty_p1"></p>
+        <p data-i18n="empty_p2"></p>
+      </div>
+
+      <div id="work" class="work" hidden>
+        <div class="alert warn" id="warnScan" hidden></div>
+
+        <div class="metrics">
+          <div class="card metric"><div class="v" id="mTotal">0</div><div class="l" data-i18n="m_total"></div></div>
+          <div class="card metric"><div class="v" id="mDistinct">0</div><div class="l" data-i18n="m_distinct"></div></div>
+          <div class="card metric"><div class="v" id="mPages">0</div><div class="l" data-i18n="m_pages"></div></div>
+        </div>
+
+        <section class="card">
+          <div class="toolbar">
+            <h2><span class="step">4</span><span data-i18n="s4"></span></h2>
+            <div class="links">
+              <button class="link" id="selAll" data-i18n="sel_all"></button>
+              <button class="link" id="selNone" data-i18n="sel_none"></button>
+              <button class="link" id="btnMap" data-i18n="save_map"></button>
+            </div>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th class="check"></th><th data-i18n="th_text"></th><th data-i18n="th_rule"></th><th data-i18n="th_ph"></th><th class="num" data-i18n="th_count"></th><th data-i18n="th_pages"></th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="toolbar">
+            <h2><span class="step">5</span><span data-i18n="s5"></span></h2>
+            <div class="pager">
+              <button class="btn" id="prev" data-i18n-aria="prev">‹</button>
+              <select id="page"></select>
+              <button class="btn" id="next" data-i18n-aria="next">›</button>
+            </div>
+          </div>
+          <div class="previews">
+            <figure><figcaption data-i18n="before_cap"></figcaption><div class="page"><canvas id="cvBefore"></canvas></div></figure>
+            <figure><figcaption data-i18n="after_cap"></figcaption>
+              <div class="page"><canvas id="cvAfter" hidden></canvas><div class="placeholder" id="afterPh"></div></div>
+            </figure>
+          </div>
+          <div class="actions">
+            <button class="btn primary" id="btnApply" data-i18n="apply"></button>
+            <button class="btn primary" id="btnSave" hidden data-i18n="save"></button>
+            <button class="btn" id="btnLlm" hidden data-i18n="export_llm"></button>
+          </div>
+          <div id="report"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="busy" id="busy"><div class="busy-box"><div class="spinner"></div><p id="busyMsg"></p></div></div>
+
+<script type="module" src="/src/app.js"></script>
+</body>
+</html>

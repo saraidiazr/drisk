@@ -1,0 +1,340 @@
+{
+ "maria del carmen fernandez ruiz": {
+  "text": "MARÍA DEL CARMEN FERNÁNDEZ RUIZ",
+  "count": 10,
+  "placeholder": "SELLER_1",
+  "rects": [
+   [
+    165.6,
+    182.0,
+    358.4,
+    192.0
+   ]
+  ]
+ },
+ "jose antonio martinez pena": {
+  "text": "JOSÉ ANTONIO MARTÍNEZ PEÑA",
+  "count": 11,
+  "placeholder": "SELLER_2",
+  "rects": [
+   [
+    70.0,
+    209.0,
+    233.7,
+    219.0
+   ]
+  ]
+ },
+ "lucia gomez herrera": {
+  "text": "LUCÍA GÓMEZ HERRERA",
+  "count": 10,
+  "placeholder": "BUYER_1",
+  "rects": [
+   [
+    170.5,
+    252.5,
+    294.8,
+    262.5
+   ]
+  ]
+ },
+ "andres navarro saez": {
+  "text": "ANDRÉS NAVARRO SÁEZ",
+  "count": 7,
+  "placeholder": "BUYER_2",
+  "rects": [
+   [
+    429.1,
+    266.0,
+    525.0,
+    276.0
+   ]
+  ]
+ },
+ "avenida de los almendros ficticios, 7, 2.º a": {
+  "text": "Avenida de los Almendros Ficticios, 7, 2.º A",
+  "count": 1,
+  "placeholder": "SELLERS_ADDRESS",
+  "rects": [
+   [
+    458.5,
+    222.5,
+    525.0,
+    232.5
+   ]
+  ]
+ },
+ "calle de la prueba imaginaria, 112, 5.º d": {
+  "text": "Calle de la Prueba Imaginaria, 112, 5.º D",
+  "count": 1,
+  "placeholder": "BUYERS_ADDRESS",
+  "rects": [
+   [
+    333.9,
+    293.0,
+    522.2,
+    303.0
+   ]
+  ]
+ },
+ "olivo imaginario": {
+  "text": "Olivo Imaginario",
+  "count": 3,
+  "placeholder": "PROPERTY_STREET",
+  "rects": [
+   [
+    448.1,
+    488.2,
+    522.2,
+    498.2
+   ]
+  ]
+ },
+ "finca registral n.º 45.678.": {
+  "text": "finca registral n.º 45.678.",
+  "count": 1,
+  "placeholder": "REGISTRY_NO",
+  "rects": [
+   [
+    465.4,
+    558.7,
+    525.1,
+    568.7
+   ]
+  ]
+ },
+ "50123456q": {
+  "text": "50123456Q",
+  "count": 3,
+  "placeholder": "DNI_1",
+  "rects": [
+   [
+    70.0,
+    195.5,
+    122.3,
+    205.5
+   ]
+  ]
+ },
+ "02987654t": {
+  "text": "02987654T",
+  "count": 3,
+  "placeholder": "DNI_2",
+  "rects": [
+   [
+    411.4,
+    209.0,
+    462.0,
+    219.0
+   ]
+  ]
+ },
+ "47321098r": {
+  "text": "47321098R",
+  "count": 3,
+  "placeholder": "DNI_3",
+  "rects": [
+   [
+    470.5,
+    252.5,
+    522.2,
+    262.5
+   ]
+  ]
+ },
+ "x1234567l": {
+  "text": "X1234567L",
+  "count": 3,
+  "placeholder": "DNI_4",
+  "rects": [
+   [
+    275.7,
+    279.5,
+    326.8,
+    289.5
+   ]
+  ]
+ },
+ "612 345 678": {
+  "text": "612 345 678",
+  "count": 2,
+  "placeholder": "PHONE_1",
+  "rects": [
+   [
+    168.8,
+    195.5,
+    227.1,
+    205.5
+   ]
+  ]
+ },
+ "+34 699 111 222": {
+  "text": "+34 699 111 222",
+  "count": 2,
+  "placeholder": "PHONE_2",
+  "rects": [
+   [
+    508.0,
+    209.0,
+    525.0,
+    219.0
+   ]
+  ]
+ },
+ "634 22 33 44": {
+  "text": "634 22 33 44",
+  "count": 2,
+  "placeholder": "PHONE_3",
+  "rects": [
+   [
+    108.7,
+    266.0,
+    168.3,
+    276.0
+   ]
+  ]
+ },
+ "91 555 01 23": {
+  "text": "91 555 01 23",
+  "count": 2,
+  "placeholder": "PHONE_4",
+  "rects": [
+   [
+    373.8,
+    279.5,
+    436.9,
+    289.5
+   ]
+  ]
+ },
+ "mcarmen.fernandez@correo.example": {
+  "text": "mcarmen.fernandez@correo.example",
+  "count": 3,
+  "placeholder": "EMAIL_1",
+  "rects": [
+   [
+    318.8,
+    195.5,
+    486.8,
+    205.5
+   ]
+  ]
+ },
+ "ja.martinez@correo.example": {
+  "text": "ja.martinez@correo.example",
+  "count": 3,
+  "placeholder": "EMAIL_2",
+  "rects": [
+   [
+    215.6,
+    222.5,
+    343.5,
+    232.5
+   ]
+  ]
+ },
+ "lucia.gomez@correo.example": {
+  "text": "lucia.gomez@correo.example",
+  "count": 2,
+  "placeholder": "EMAIL_3",
+  "rects": [
+   [
+    257.2,
+    266.0,
+    389.6,
+    276.0
+   ]
+  ]
+ },
+ "andres.navarro@correo.example": {
+  "text": "andres.navarro@correo.example",
+  "count": 2,
+  "placeholder": "EMAIL_4",
+  "rects": [
+   [
+    70.0,
+    293.0,
+    216.3,
+    303.0
+   ]
+  ]
+ },
+ "9872023vk4797a0015zx": {
+  "text": "9872023VK4797A0015ZX",
+  "count": 3,
+  "placeholder": "CADASTRAL_REF_1",
+  "rects": [
+   [
+    215.4,
+    572.2,
+    331.6,
+    582.2
+   ]
+  ]
+ },
+ "es83 9999 0001 1234 5678 9012": {
+  "text": "ES83 9999 0001 1234 5678 9012",
+  "count": 2,
+  "placeholder": "IBAN_1",
+  "rects": [
+   [
+    174.0,
+    466.2,
+    337.6,
+    476.2
+   ]
+  ]
+ },
+ "es91 9998 0420 5500 1122 3344": {
+  "text": "ES91 9998 0420 5500 1122 3344",
+  "count": 2,
+  "placeholder": "IBAN_2",
+  "rects": [
+   [
+    321.6,
+    509.7,
+    475.2,
+    519.7
+   ]
+  ]
+ },
+ "inmobiliaria horizonte ficticio": {
+  "text": "Inmobiliaria Horizonte Ficticio",
+  "count": 2,
+  "placeholder": "AGENCY",
+  "rects": [
+   [
+    311.6,
+    722.7,
+    449.7,
+    732.7
+   ]
+  ]
+ },
+ "b12345674": {
+  "text": "B12345674",
+  "count": 1,
+  "placeholder": "CIF_1",
+  "rects": [
+   [
+    70.0,
+    736.2,
+    121.1,
+    746.2
+   ]
+  ]
+ },
+ "finca registral n.º 45.678": {
+  "text": "Finca registral n.º 45.678",
+  "count": 1,
+  "placeholder": "REGISTRY_NO",
+  "rects": [
+   [
+    70.0,
+    584.3,
+    184.0,
+    594.3
+   ]
+  ]
+ }
+}
