@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",
+    "d3": "7.9.0",
     "mupdf": "1.28.6"
   },
   "devDependencies": {

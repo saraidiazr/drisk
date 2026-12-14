@@ -13,6 +13,9 @@ It works in three steps, one per tab:
 3. **Assess:** the risk overview of all your contracts (🔴 high risk, 🟡 needs review, 🟢 clear), with a jump
    to the exact quote behind each flag.
 
+There’s also a **Reporting (demo)** tab: a preview of what step 3 can become once checks are stored, filled
+with simulated data.
+
 Available in English, Català and Castellano.
 
 👉 **Open dRisk: [dd-risk.vercel.app](https://dd-risk.vercel.app/)**
@@ -138,6 +141,22 @@ The contracts you add and their results stay in this browser tab only. **Save wo
 `.json` file (anonymized contracts and results, never the mapping), and **Open workspace** brings them back later
 or on another computer.
 
+## Reporting (demo)
+
+A preview of what **Assess** can grow into once checks are stored: the same kind of numbers over time, for a whole
+team. **Every number in this tab is simulated.** It shows no real contracts and none of your own results.
+
+- **Periods to date:** today, this week, this month and this year (DTD, WTD, MTD, YTD): checks, share that came out
+  red, and average Claude cost and time per check, each compared with the same point of the previous period.
+- **Charts:** checks per week by traffic light, red share by month (this year against last), red items by checklist
+  category, and cost and time per check by month.
+- **Tables:** results by contract type (sale, lease, loan, services) and the checklist items that are red most often.
+
+The data is about two years of fictional checks, generated in your browser each time you open the tab, up to the
+current time. It holds no contract text: only what a stored check would keep (date, contract type, checklist, the
+light of each item, cost and time). Lights follow the same rule as **Check**, and cost and time are scaled from the
+real run on the sample contracts. Nothing is sent anywhere.
+
 ## Privacy
 
 - **Anonymizing happens in your browser.** The PDF is opened, anonymized, checked and downloaded on your computer.
@@ -178,6 +197,8 @@ or on another computer.
 | [`src/text.js`](src/text.js) · [`src/csv.js`](src/csv.js) | Text matching, placeholders and the `;` CSV format |
 | [`src/checklist.js`](src/checklist.js) | Checklist reading, the traffic-light rule and quote verification |
 | [`src/tab-check.js`](src/tab-check.js) · [`src/tab-dash.js`](src/tab-dash.js) · [`src/workspace.js`](src/workspace.js) | Check and Assess tabs, and the workspace |
+| [`src/mockdata.js`](src/mockdata.js) · [`src/report-metrics.js`](src/report-metrics.js) · [`src/report-charts.js`](src/report-charts.js) · [`src/tab-report.js`](src/tab-report.js) | Reporting (demo) tab: simulated checks, period metrics (DTD, WTD, MTD, YTD) and charts (d3, loaded only when the tab opens) |
+| [`tools/mock-data/`](tools/mock-data/) | `node tools/mock-data/generate.mjs` writes the simulated checks to files (CSV, and JSON Lines shaped like future stored checks) |
 | [`api/`](api/) | Serverless functions that call Claude: `check.js` and `extract-checklist.js` |
 | [`tests/`](tests/) | Engine tests (parity with Anonimizator’s Python engine), checklist and API tests with a simulated Claude, and the answer sheet for the samples |
 | [`vercel.json`](vercel.json) | Hosting settings and security headers |

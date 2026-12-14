@@ -152,4 +152,5 @@ export const I18N = {
 
 // Workspace, checklist cross-check and assessment texts live in their own file.
 import { WS } from "./i18n-workspace.js";
-for (const l of Object.keys(I18N)) Object.assign(I18N[l], WS[l]);
+import { REPORT } from "./i18n-report.js";
+for (const l of Object.keys(I18N)) Object.assign(I18N[l], WS[l], REPORT[l]);

@@ -33,6 +33,7 @@
     <button class="tab on" data-tab="anon"><span class="step">1</span><span data-i18n="tab_anon"></span></button>
     <button class="tab" data-tab="check"><span class="step">2</span><span data-i18n="tab_check"></span></button>
     <button class="tab" data-tab="dash"><span class="step">3</span><span data-i18n="tab_dash"></span></button>
+    <button class="tab tab-demo" data-tab="report"><span data-i18n="tab_report"></span></button>
     <div class="tabs-right">
       <span class="ws-count" id="wsCount"></span>
       <button class="link" id="btnWsOpen" data-i18n="ws_open"></button>
@@ -241,6 +242,11 @@
         </div>
       </section>
     </div>
+  </div>
+
+  <!-- ================= reporting (demo, simulated data) ================= -->
+  <div class="page-panel tab-panel" id="tab-report" hidden>
+    <div id="rpRoot" class="rp"></div>
   </div>
 
   <div class="busy" id="busy"><div class="busy-box"><div class="spinner"></div><p id="busyMsg"></p></div></div>

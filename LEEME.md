@@ -13,6 +13,9 @@ Funciona en tres pasos, uno por pestaña:
 3. **Valorar:** la visión de conjunto del riesgo de todos tus contratos (🔴 riesgo alto, 🟡 revisar, 🟢 correcto), con
    acceso directo a la cita exacta que justifica cada alerta.
 
+También hay una pestaña **Informes (demo)**: una muestra de lo que puede llegar a ser el paso 3 cuando se guarden
+las comprobaciones, con datos simulados.
+
 Disponible en inglés, catalán y castellano.
 
 👉 **Abrir dRisk: [dd-risk.vercel.app](https://dd-risk.vercel.app/)**
@@ -139,6 +142,26 @@ Los contratos que añades y sus resultados solo se guardan en esta pestaña del 
 trabajo** los descarga en un único archivo `.json` (contratos anonimizados y resultados, nunca el mapa) y **Abrir
 espacio de trabajo** los recupera más adelante o en otro ordenador.
 
+## Informes (demo)
+
+Una muestra de lo que puede llegar a ser **Valorar** cuando se guarden las comprobaciones: el mismo tipo de cifras a
+lo largo del tiempo, para todo un equipo. **Todas las cifras de esta pestaña son simuladas.** No muestra ningún
+contrato real ni ningún resultado tuyo.
+
+- **Periodos hasta hoy:** hoy, esta semana, este mes y este año (DTD, WTD, MTD, YTD): comprobaciones, porcentaje que
+  sale en rojo, y coste y tiempo medio de Claude por comprobación, cada uno comparado con el mismo momento del
+  periodo anterior.
+- **Gráficos:** comprobaciones por semana por semáforo, % en rojo por mes (este año frente al anterior), elementos en
+  rojo por categoría de la lista, y coste y tiempo por comprobación por mes.
+- **Tablas:** resultados por tipo de contrato (compraventa, arrendamiento, préstamo, servicios) y los elementos de la
+  lista que salen más a menudo en rojo.
+
+Los datos son unos dos años de comprobaciones ficticias, generadas en tu navegador cada vez que abres la pestaña,
+hasta la hora actual. No contienen texto de ningún contrato: solo lo que guardaría una comprobación guardada (fecha,
+tipo de contrato, lista de control, el semáforo de cada elemento, coste y tiempo). Los semáforos siguen la misma regla
+que **Comprobar**, y el coste y el tiempo están escalados a partir de la prueba real con los contratos de muestra. No
+se envía nada a ningún sitio.
+
 ## Privacidad
 
 - **La anonimización se hace en tu navegador.** El PDF se abre, se anonimiza, se comprueba y se descarga en tu
@@ -179,6 +202,8 @@ espacio de trabajo** los recupera más adelante o en otro ordenador.
 | [`src/text.js`](src/text.js) · [`src/csv.js`](src/csv.js) | Búsqueda de texto, marcadores y el formato CSV con `;` |
 | [`src/checklist.js`](src/checklist.js) | Lectura de la lista de control, la regla del semáforo y la verificación de citas |
 | [`src/tab-check.js`](src/tab-check.js) · [`src/tab-dash.js`](src/tab-dash.js) · [`src/workspace.js`](src/workspace.js) | Pestañas Comprobar y Valorar, y el espacio de trabajo |
+| [`src/mockdata.js`](src/mockdata.js) · [`src/report-metrics.js`](src/report-metrics.js) · [`src/report-charts.js`](src/report-charts.js) · [`src/tab-report.js`](src/tab-report.js) | Pestaña Informes (demo): comprobaciones simuladas, métricas por periodo (DTD, WTD, MTD, YTD) y gráficos (d3, que solo se carga al abrir la pestaña) |
+| [`tools/mock-data/`](tools/mock-data/) | `node tools/mock-data/generate.mjs` guarda las comprobaciones simuladas en archivos (CSV, y JSON Lines con la forma de las futuras comprobaciones guardadas) |
 | [`api/`](api/) | Funciones del servidor que llaman a Claude: `check.js` y `extract-checklist.js` |
 | [`tests/`](tests/) | Pruebas del motor (paridad con el motor Python de Anonimizator), pruebas de la lista y de la API con un Claude simulado, y la hoja de respuestas de las muestras |
 | [`vercel.json`](vercel.json) | Configuración del alojamiento y cabeceras de seguridad |

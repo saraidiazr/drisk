@@ -13,6 +13,9 @@ Funciona en tres passos, un per pestanya:
 3. **Valorar:** la visió de conjunt del risc de tots els contractes (🔴 risc alt, 🟡 cal revisar, 🟢 correcte), amb
    accés directe a la cita exacta que justifica cada alerta.
 
+També hi ha una pestanya **Informes (demo)**: una mostra del que pot arribar a ser el pas 3 quan es desin les
+comprovacions, amb dades simulades.
+
 Disponible en anglès, català i castellà.
 
 👉 **Obre dRisk: [dd-risk.vercel.app](https://dd-risk.vercel.app/)**
@@ -139,6 +142,26 @@ Els contractes que afegeixes i els seus resultats només es guarden en aquesta p
 de treball** els descarrega en un sol fitxer `.json` (contractes anonimitzats i resultats, mai el mapa) i **Obre
 l’espai de treball** els recupera més endavant o en un altre ordinador.
 
+## Informes (demo)
+
+Una mostra del que pot arribar a ser **Valorar** quan es desin les comprovacions: el mateix tipus de xifres al llarg
+del temps, per a tot un equip. **Totes les xifres d’aquesta pestanya són simulades.** No mostra cap contracte real
+ni cap resultat teu.
+
+- **Períodes fins avui:** avui, aquesta setmana, aquest mes i aquest any (DTD, WTD, MTD, YTD): comprovacions,
+  percentatge que surt en vermell, i cost i temps mitjà de Claude per comprovació, cadascun comparat amb el mateix
+  moment del període anterior.
+- **Gràfics:** comprovacions per setmana per semàfor, % en vermell per mes (aquest any davant de l’anterior),
+  elements en vermell per categoria de la llista, i cost i temps per comprovació per mes.
+- **Taules:** resultats per tipus de contracte (compravenda, lloguer, préstec, serveis) i els elements de la llista
+  que surten més sovint en vermell.
+
+Les dades són uns dos anys de comprovacions fictícies, generades al teu navegador cada vegada que obres la pestanya,
+fins a l’hora actual. No contenen text de cap contracte: només el que guardaria una comprovació desada (data, tipus de
+contracte, llista de control, el semàfor de cada element, cost i temps). Els semàfors segueixen la mateixa regla que
+**Comprovar**, i el cost i el temps estan escalats a partir de la prova real amb els contractes de mostra. No s’envia
+res enlloc.
+
 ## Privacitat
 
 - **L’anonimització es fa al teu navegador.** El PDF s’obre, s’anonimitza, es comprova i es descarrega al teu
@@ -179,6 +202,8 @@ l’espai de treball** els recupera més endavant o en un altre ordinador.
 | [`src/text.js`](src/text.js) · [`src/csv.js`](src/csv.js) | Cerca de text, marcadors i el format CSV amb `;` |
 | [`src/checklist.js`](src/checklist.js) | Lectura de la llista de control, la regla del semàfor i la verificació de cites |
 | [`src/tab-check.js`](src/tab-check.js) · [`src/tab-dash.js`](src/tab-dash.js) · [`src/workspace.js`](src/workspace.js) | Pestanyes Comprovar i Valorar, i l’espai de treball |
+| [`src/mockdata.js`](src/mockdata.js) · [`src/report-metrics.js`](src/report-metrics.js) · [`src/report-charts.js`](src/report-charts.js) · [`src/tab-report.js`](src/tab-report.js) | Pestanya Informes (demo): comprovacions simulades, mètriques per període (DTD, WTD, MTD, YTD) i gràfics (d3, que només es carrega en obrir la pestanya) |
+| [`tools/mock-data/`](tools/mock-data/) | `node tools/mock-data/generate.mjs` desa les comprovacions simulades en fitxers (CSV, i JSON Lines amb la forma de les futures comprovacions desades) |
 | [`api/`](api/) | Funcions del servidor que criden Claude: `check.js` i `extract-checklist.js` |
 | [`tests/`](tests/) | Proves del motor (paritat amb el motor Python d’Anonimizator), proves de la llista i de l’API amb un Claude simulat, i el full de respostes de les mostres |
 | [`vercel.json`](vercel.json) | Configuració de l’allotjament i capçaleres de seguretat |

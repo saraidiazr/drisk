@@ -5,6 +5,7 @@ import { cleanPlaceholder, PRESETS } from "./text.js";
 import * as WS from "./workspace.js";
 import { initCheck } from "./tab-check.js";
 import { initDash } from "./tab-dash.js";
+import { initReport } from "./tab-report.js";
 
 const $ = (id) => document.getElementById(id);
 const state = { rows: [], selected: new Set(), pages: 0, applied: null, lastOk: false, presets: [],
@@ -62,7 +63,9 @@ const lightLabel = (c) => `${LIGHT_EMOJI[c]} ${esc(tx("light_" + c))}`;
 const TAB_STEP = { anon: 1, check: 2, dash: 3 };
 function renderSubtitle() {
   const tab = state.tab || "anon";
-  document.querySelector(".subtitle").textContent = tx("subtitle_tab", { n: TAB_STEP[tab], tab: tx("tab_" + tab) });
+  document.querySelector(".subtitle").textContent = TAB_STEP[tab]
+    ? tx("subtitle_tab", { n: TAB_STEP[tab], tab: tx("tab_" + tab) })
+    : tx("tab_" + tab);   // the demo tab is not a workflow step
 }
 
 function applyStatic() {
@@ -131,7 +134,7 @@ async function setLang(l) {
   renderPresets();
   renderFile();
   if (!$("work").hidden) { renderWarn(); renderRows(); refreshPages(false); await renderPreview(); }
-  renderWsCount(); checkTab.render(); dashTab.render();
+  renderWsCount(); checkTab.render(); dashTab.render(); reportTab.render();
   if (state.report && state.report.kind === "err") state.report = null;   // old errors: gone
   renderReport();
 }
@@ -379,6 +382,7 @@ function gotoTab(name) {
   state.tab = name;
   renderSubtitle();
   if (name === "dash") dashTab.render();
+  if (name === "report") reportTab.open(); else reportTab.hide();
 }
 document.querySelectorAll(".tab").forEach((b) => (b.onclick = () => gotoTab(b.dataset.tab)));
 
@@ -386,6 +390,7 @@ const ctx = { $, t, tx, esc, rpc, busy, download, lang: () => lang, has: (k) => 
               onChecked: () => gotoTab("dash") };
 const checkTab = initCheck(ctx);
 const dashTab = initDash(ctx);
+const reportTab = initReport(ctx);
 
 /* ---------------- start ---------------- */
 applyStatic();
